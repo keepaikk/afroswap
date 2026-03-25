@@ -1,0 +1,7 @@
+{
+  "name": "AfroSwap P2P Marketplace",
+  "description": "A robust peer-to-peer crypto marketplace for physical goods specifically designed for the African market, featuring an integrated escrow system and dispute resolution.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

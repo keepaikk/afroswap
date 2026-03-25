@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - DATABASE_URL=${DATABASE_URL}
+      - JWT_SECRET=${JWT_SECRET}
+      - STELLAR_NETWORK=${STELLAR_NETWORK}
+      - STELLAR_HORIZON_URL=${STELLAR_HORIZON_URL}
+      - STELLAR_ESCROW_ACCOUNT=${STELLAR_ESCROW_ACCOUNT}
+      - N8N_WEBHOOK_URL=${N8N_WEBHOOK_URL}
+      - FRONTEND_URL=${FRONTEND_URL}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:3001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # PostgreSQL database (for development)
+  db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=afroswap
+      - POSTGRES_PASSWORD=afroswap_secret
+      - POSTGRES_DB=afroswap
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
